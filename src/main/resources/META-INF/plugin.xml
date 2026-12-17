@@ -1,0 +1,20 @@
+<idea-plugin>
+    <id>dev.commitlinestats</id>
+    <name>Commit Line Stats</name>
+    <vendor>local</vendor>
+    <description><![CDATA[
+    Shows how many lines changed next to each file in the Commit tool window
+    (and other change trees, such as the Git log's changes panel):
+    <span style="color:#3A9A4A">+added</span>,
+    <span style="color:#3574F0">~modified</span> and
+    <span style="color:#D04848">&minus;deleted</span>.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.vcs</depends>
+
+    <projectListeners>
+        <listener class="dev.commitlinestats.ToolWindowListener"
+                  topic="com.intellij.openapi.wm.ex.ToolWindowManagerListener"/>
+    </projectListeners>
+</idea-plugin>
